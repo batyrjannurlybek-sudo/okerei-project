@@ -9,8 +9,18 @@ function getResend(): Resend {
   return new Resend(key);
 }
 
-const FROM = process.env.EMAIL_FROM ?? "O'KEREI <onboarding@resend.dev>";
-const ADMIN = process.env.ADMIN_EMAIL ?? "";
+// Strip surrounding quotes — pasting `EMAIL_FROM="Name <a@b.c>"` into a host
+// dashboard (e.g. Vercel) keeps the quotes literally and breaks Resend's `from`.
+function envClean(v: string | undefined): string {
+  const s = (v ?? "").trim();
+  const wrapped =
+    s.length >= 2 &&
+    ((s[0] === '"' && s.at(-1) === '"') || (s[0] === "'" && s.at(-1) === "'"));
+  return wrapped ? s.slice(1, -1).trim() : s;
+}
+
+const FROM = envClean(process.env.EMAIL_FROM) || "O'KEREI <onboarding@resend.dev>";
+const ADMIN = envClean(process.env.ADMIN_EMAIL);
 
 /* ---- brand tokens (mirror src/app/globals.css) ---- */
 const C = {

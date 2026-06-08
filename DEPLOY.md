@@ -27,7 +27,7 @@ git push -u origin main
 | `NEXT_PUBLIC_SITE_URL` | `https://ваш-домен.kz` | да (для canonical/sitemap/OG) |
 | `RESEND_API_KEY` | ключ из https://resend.com/api-keys | **да** (доставка заявок) |
 | `ADMIN_EMAIL` | почта, куда приходят заявки | **да** |
-| `EMAIL_FROM` | проверенный отправитель, напр. `O'KEREI <noreply@okerei.kz>` | да |
+| `EMAIL_FROM` | отправитель, напр. `O'KEREI <noreply@okerei.kz>` — **без кавычек!** | да |
 | `NEXT_PUBLIC_GA_ID` | ID Google Analytics | опц. |
 | `NEXT_PUBLIC_YANDEX_METRIKA_ID` | ID Яндекс.Метрики | опц. |
 
