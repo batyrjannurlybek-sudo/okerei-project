@@ -189,18 +189,30 @@ export async function sendLeadEmails(lead: LeadInput): Promise<void> {
   if (!ADMIN) throw new Error("ADMIN_EMAIL is not set");
   const resend = getResend();
 
-  await resend.emails.send({
+  // Admin notification = critical path. The Resend SDK returns { error } instead
+  // of throwing, so we must inspect it explicitly and surface the real reason.
+  const { error: adminError } = await resend.emails.send({
     from: FROM,
     to: ADMIN,
     replyTo: lead.email,
     subject: `Новая заявка на пробный урок — ${lead.name}`,
     html: adminEmail(lead),
   });
+  if (adminError) {
+    throw new Error(
+      `Resend admin email failed: ${adminError.name} — ${adminError.message}`,
+    );
+  }
 
-  await resend.emails.send({
+  // Customer confirmation = best-effort: a bad address or sandbox limit must not
+  // make the business lose the lead (admin was already notified above).
+  const { error: customerError } = await resend.emails.send({
     from: FROM,
     to: lead.email,
     subject: "Ваша заявка в O'KEREI принята",
     html: customerEmail(lead),
   });
+  if (customerError) {
+    console.error("[O'KEREI lead] customer confirmation failed:", customerError);
+  }
 }
