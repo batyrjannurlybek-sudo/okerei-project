@@ -16,6 +16,12 @@ export const leadSchema = z.object({
     .min(10, "Введите корректный номер")
     .max(20, "Слишком длинный номер")
     .regex(/^[+0-9()\s-]+$/, "Некорректный номер телефона"),
+  email: z
+    .string()
+    .trim()
+    .min(1, "Введите email")
+    .max(100, "Слишком длинный email")
+    .email("Некорректный email"),
   course: z.enum([...courseTitles, "Не определился"], {
     message: "Выберите курс",
   }),

@@ -30,6 +30,7 @@ export function LeadForm() {
     const fd = new FormData();
     fd.set("name", data.name);
     fd.set("phone", data.phone);
+    fd.set("email", data.email);
     fd.set("course", data.course);
     fd.set("website", data.website ?? "");
     const res = await submitLead({ ok: false, message: "" }, fd);
@@ -110,6 +111,16 @@ export function LeadForm() {
                   placeholder="+7 ___ ___ __ __"
                   {...register("phone")}
                   className={inputCls(!!errors.phone)}
+                />
+              </Field>
+
+              <Field label="Email" error={errors.email?.message}>
+                <input
+                  type="email"
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  {...register("email")}
+                  className={inputCls(!!errors.email)}
                 />
               </Field>
 

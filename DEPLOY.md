@@ -25,9 +25,11 @@ git push -u origin main
 | Переменная | Значение | Обязательна |
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | `https://ваш-домен.kz` | да (для canonical/sitemap/OG) |
+| `RESEND_API_KEY` | ключ из https://resend.com/api-keys | **да** (доставка заявок) |
+| `ADMIN_EMAIL` | почта, куда приходят заявки | **да** |
+| `EMAIL_FROM` | проверенный отправитель, напр. `O'KEREI <noreply@okerei.kz>` | да |
 | `NEXT_PUBLIC_GA_ID` | ID Google Analytics | опц. |
 | `NEXT_PUBLIC_YANDEX_METRIKA_ID` | ID Яндекс.Метрики | опц. |
-| `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` | для доставки заявок | опц. |
 
 После задания `NEXT_PUBLIC_SITE_URL` сделайте **Redeploy**, чтобы обновились
 canonical-ссылки, `sitemap.xml` и Open Graph.
@@ -45,12 +47,21 @@ DNS-записи по инструкции Vercel.
 - [ ] WhatsApp-кнопки и «Построить маршрут» по филиалам открываются.
 - [ ] Прогнать Lighthouse (цели: Perf ≥ 90, SEO ≥ 95, A11y ≥ 90).
 
-## ⚠️ Важно: доставка заявок
+## Доставка заявок (Resend)
 
-Сейчас Server Action `src/app/actions/lead.ts` только пишет заявку в лог сервера
-(`console.info`). Перед реальным запуском подключите доставку — Telegram-бот, email
-или CRM — в этом файле (точка интеграции помечена комментарием `TODO`).
-Иначе заявки с формы **никуда не уйдут**.
+Заявка с формы отправляет два письма через [Resend](https://resend.com):
+1. **Уведомление админу** на `ADMIN_EMAIL` (с reply-to на email клиента).
+2. **Подтверждение клиенту** на указанный им email.
+
+Чтобы это работало в проде:
+1. Зарегистрируйтесь в Resend, создайте API-ключ → `RESEND_API_KEY`.
+2. Подтвердите свой домен в Resend (Domains) и укажите отправителя в `EMAIL_FROM`
+   на этом домене (напр. `O'KEREI <noreply@okerei.kz>`). Для теста можно временно
+   использовать `onboarding@resend.dev`, но письма клиентам с него ограничены.
+3. Задайте `ADMIN_EMAIL` — куда падают заявки.
+
+Логика в `src/lib/email.ts`; вызывается из `src/app/actions/lead.ts`. Если отправка
+упала, форма покажет сообщение с просьбой позвонить/написать в WhatsApp.
 
 ## Остальные TODO перед запуском
 

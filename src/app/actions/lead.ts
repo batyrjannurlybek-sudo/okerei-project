@@ -1,6 +1,7 @@
 "use server";
 
 import { leadSchema } from "@/lib/validation";
+import { sendLeadEmails } from "@/lib/email";
 
 export type LeadState = {
   ok: boolean;
@@ -31,6 +32,7 @@ export async function submitLead(
   const raw = {
     name: formData.get("name"),
     phone: formData.get("phone"),
+    email: formData.get("email"),
     course: formData.get("course"),
     website: formData.get("website") ?? "",
   };
@@ -63,14 +65,17 @@ export async function submitLead(
     };
   }
 
-  // TODO: deliver the lead — Telegram bot / email / CRM / DB.
-  // For now we log server-side so the integration point is explicit.
-  console.info("[O'KEREI lead]", {
-    name: parsed.data.name,
-    phone: parsed.data.phone,
-    course: parsed.data.course,
-    at: new Date().toISOString(),
-  });
+  // Deliver the lead: admin notification + customer confirmation via Resend.
+  try {
+    await sendLeadEmails(parsed.data);
+  } catch (err) {
+    console.error("[O'KEREI lead] email send failed:", err);
+    return {
+      ok: false,
+      message:
+        "Не удалось отправить заявку. Позвоните нам или напишите в WhatsApp.",
+    };
+  }
 
   return {
     ok: true,
