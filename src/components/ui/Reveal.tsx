@@ -1,7 +1,11 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import type { ReactNode } from "react";
+
+// NOTE: do not branch rendered output (initial/variants) on useReducedMotion —
+// it reads matchMedia only on the client and causes SSR hydration mismatches.
+// Reduced-motion is respected for ambient CSS animations via globals.css.
 
 export function Reveal({
   children,
@@ -14,11 +18,10 @@ export function Reveal({
   y?: number;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
   return (
     <motion.div
       className={className}
-      initial={reduce ? false : { opacity: 0, y }}
+      initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
@@ -58,12 +61,11 @@ export function StaggerItem({
   children: ReactNode;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
   return (
     <motion.div
       className={className}
       variants={{
-        hidden: reduce ? {} : { opacity: 0, y: 24 },
+        hidden: { opacity: 0, y: 24 },
         show: {
           opacity: 1,
           y: 0,
