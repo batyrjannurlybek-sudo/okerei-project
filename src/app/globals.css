@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  O'KEREI design tokens — premium educational brand                 */
+/*  Deep navy + warm coral-red accent on a cream canvas.              */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  /* brand */
+  --color-navy-50: #eef1f7;
+  --color-navy-100: #d4dbe9;
+  --color-navy-200: #a7b4d0;
+  --color-navy-500: #2c3f6b;
+  --color-navy-700: #16294f;
+  --color-navy-800: #0f1e3d;
+  --color-navy-900: #0a162c;
+
+  --color-coral-400: #f06a5f;
+  --color-coral-500: #e2483d;
+  --color-coral-600: #c5352b;
+
+  --color-gold-400: #e8b15a;
+  --color-gold-500: #d99a36;
+
+  --color-cream-50: #fdfaf5;
+  --color-cream-100: #faf4ea;
+  --color-cream-200: #f1e7d6;
+
+  /* semantic */
+  --color-background: #fdfaf5;
+  --color-foreground: #0f1e3d;
+  --color-muted: #5b6781;
+  --color-line: #ece2d2;
+
+  /* type */
+  --font-display: var(--font-nunito), system-ui, sans-serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+
+  /* playful accent palette (hero dots / bubbles) */
+  --color-sky-400: #5ec8f0;
+  --color-violet-400: #8b7cf6;
+
+  /* motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* radius */
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-coral-500);
+  color: #fff;
+}
+
+/* utilities */
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+}
+
+/* gentle floating motion for hero bubbles */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(3deg);
+  }
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float {
+    animation: none;
+  }
+}
+
+.container-x {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .container-x {
+    padding-inline: 2rem;
+  }
+}
+
+/* subtle grain/texture-free premium soft shadow */
+.shadow-soft {
+  box-shadow:
+    0 1px 2px rgba(15, 30, 61, 0.04),
+    0 12px 32px -12px rgba(15, 30, 61, 0.18);
+}
+
+.shadow-lift {
+  box-shadow:
+    0 1px 2px rgba(15, 30, 61, 0.05),
+    0 28px 60px -24px rgba(15, 30, 61, 0.28);
+}
+
+/* gradient accents */
+.text-gradient {
+  background: linear-gradient(100deg, var(--color-coral-500), var(--color-gold-500));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
